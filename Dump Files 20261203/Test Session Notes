@@ -1,0 +1,537 @@
+120326 range session
+
+
+First things first: ran firmware test to measure distance at the range at each increment from 1.5 to 2.0 m. Run 3 cal tests per distance
+
+uv run python scripts/hardware-test/test_iwr_firmware.py --only ball-detect --ball --tee-m 1.5
+
+1.5 m
+
+Test 1: 1.59
+
+Test 2: 1.64
+
+Test 3: 1.64
+
+1.6 m
+
+Test 1: 1.73
+
+Test 2: 1.73
+
+Test 3: 1.69
+
+1.7 m
+
+Test 1: 1.83
+
+Test 2: 1.83
+
+Test 3: 1.83
+
+1.8 m
+
+Test 1: 1.92
+
+Test 2:
+
+Test 3:
+
+1.9 m
+
+Test 1: 
+
+Test 2: 
+
+Test 3: 
+
+2.0 m
+
+Test 1:
+
+Test 2:
+
+Test 3:
+
+2.1 m
+
+Test 1:
+
+Test 2:
+
+Test 3:
+
+2.2 m
+
+Test 1: 2.34
+
+Test 2:
+
+Test 3:
+
+2.3 m
+
+Test 1:
+
+Test 2:
+
+Test 3:
+
+Result: all results are about 0.13 m past where the physical tape measurement was.
+
+Session 1305: 1.5 m tee (7 iron)
+
+Full startup script:
+
+scripts/start-kiosk.sh --debug \
+  --radar-port /dev/ttyAMA0 \
+  --ops-baud 230400 \
+  --trigger sound \
+  --sound-pre-trigger 10 \
+  --iwr6843 \
+  --iwr6843-self-trigger \
+  --iwr6843-self-trigger-snr 7 \
+  --iwr6843-tee-m 1.5 \
+  --iwr6843-net-m 10 \
+  --iwr6843-ball-height-m 0.040 \
+  --iwr6843-array-depth-m 0.016 \
+  --iwr6843-flight net \
+  --iwr6843-radar-height-m 0.050 \
+  --iwr6843-port /dev/ttyUSB0 \
+  --iwr6843-config config/iwr6843_l3dump_wide_24f2ms_53bin_iq16_window_hann.cfg \
+  --camera-capture \
+  --camera-capture-width 320 \
+  --camera-capture-height 200 \
+  --camera-capture-fps 450 \
+  --camera-capture-pre-ms 150 \
+  --camera-capture-post-ms 100 \
+  --battery geekworm \
+  --session-location range
+
+3 good captures with no launch data
+
+Session 1311: 1.6 m tee (7 iron)
+
+Full startup script:
+
+scripts/start-kiosk.sh --debug \
+  --radar-port /dev/ttyAMA0 \
+  --ops-baud 230400 \
+  --trigger sound \
+  --sound-pre-trigger 10 \
+  --iwr6843 \
+  --iwr6843-self-trigger \
+  --iwr6843-self-trigger-snr 7 \
+  --iwr6843-tee-m 1.6 \
+  --iwr6843-net-m 10 \
+  --iwr6843-ball-height-m 0.040 \
+  --iwr6843-array-depth-m 0.016 \
+  --iwr6843-flight net \
+  --iwr6843-radar-height-m 0.050 \
+  --iwr6843-port /dev/ttyUSB0 \
+  --iwr6843-config config/iwr6843_l3dump_wide_24f2ms_53bin_iq16_window_hann.cfg \
+  --camera-capture \
+  --camera-capture-width 320 \
+  --camera-capture-height 200 \
+  --camera-capture-fps 450 \
+  --camera-capture-pre-ms 150 \
+  --camera-capture-post-ms 100 \
+  --battery geekworm \
+  --session-location range
+
+3 good captures, testing 3 more standing behind the golf ball completely as a test.  although hit 2 balls, did not trigger on snr of 7. trying snr 2
+
+scripts/start-kiosk.sh --debug \
+  --radar-port /dev/ttyAMA0 \
+  --ops-baud 230400 \
+  --trigger sound \
+  --sound-pre-trigger 10 \
+  --iwr6843 \
+  --iwr6843-self-trigger \
+  --iwr6843-self-trigger-snr 2 \
+  --iwr6843-tee-m 1.6 \
+  --iwr6843-net-m 10 \
+  --iwr6843-ball-height-m 0.040 \
+  --iwr6843-array-depth-m 0.016 \
+  --iwr6843-flight net \
+  --iwr6843-radar-height-m 0.050 \
+  --iwr6843-port /dev/ttyUSB0 \
+  --iwr6843-config config/iwr6843_l3dump_wide_24f2ms_53bin_iq16_window_hann.cfg \
+  --camera-capture \
+  --camera-capture-width 320 \
+  --camera-capture-height 200 \
+  --camera-capture-fps 450 \
+  --camera-capture-pre-ms 150 \
+  --camera-capture-post-ms 100 \
+  --battery geekworm \
+  --session-location range
+
+no difference in output data, but session 1317 or 1318 for reference and dump file
+
+Session : 1.7 m tee (7 iron)
+
+Full startup script:
+
+scripts/start-kiosk.sh --debug \
+  --radar-port /dev/ttyAMA0 \
+  --ops-baud 230400 \
+  --trigger sound \
+  --sound-pre-trigger 10 \
+  --iwr6843 \
+  --iwr6843-self-trigger \
+  --iwr6843-self-trigger-snr 7 \
+  --iwr6843-tee-m 1.7 \
+  --iwr6843-net-m 10 \
+  --iwr6843-ball-height-m 0.040 \
+  --iwr6843-array-depth-m 0.016 \
+  --iwr6843-flight net \
+  --iwr6843-radar-height-m 0.050 \
+  --iwr6843-port /dev/ttyUSB0 \
+  --iwr6843-config config/iwr6843_l3dump_wide_24f2ms_53bin_iq16_window_hann.cfg \
+  --camera-capture \
+  --camera-capture-width 320 \
+  --camera-capture-height 200 \
+  --camera-capture-fps 450 \
+  --camera-capture-pre-ms 150 \
+  --camera-capture-post-ms 100 \
+  --battery geekworm \
+  --session-location range
+
+first trigger was backswing
+
+3 good shots after that 
+
+Session : 1.8 m tee (7 iron)
+
+Full startup script:
+
+scripts/start-kiosk.sh --debug \
+  --radar-port /dev/ttyAMA0 \
+  --ops-baud 230400 \
+  --trigger sound \
+  --sound-pre-trigger 10 \
+  --iwr6843 \
+  --iwr6843-self-trigger \
+  --iwr6843-self-trigger-snr 7 \
+  --iwr6843-tee-m 1.8 \
+  --iwr6843-net-m 10 \
+  --iwr6843-ball-height-m 0.040 \
+  --iwr6843-array-depth-m 0.016 \
+  --iwr6843-flight net \
+  --iwr6843-radar-height-m 0.050 \
+  --iwr6843-port /dev/ttyUSB0 \
+  --iwr6843-config config/iwr6843_l3dump_wide_24f2ms_53bin_iq16_window_hann.cfg \
+  --camera-capture \
+  --camera-capture-width 320 \
+  --camera-capture-height 200 \
+  --camera-capture-fps 450 \
+  --camera-capture-pre-ms 150 \
+  --camera-capture-post-ms 100 \
+  --battery geekworm \
+  --session-location range
+
+some good shots in there some practice swing triggers
+
+Session : 1.9 m tee (7 iron)
+
+Full startup script:
+
+scripts/start-kiosk.sh --debug \
+  --radar-port /dev/ttyAMA0 \
+  --ops-baud 230400 \
+  --trigger sound \
+  --sound-pre-trigger 10 \
+  --iwr6843 \
+  --iwr6843-self-trigger \
+  --iwr6843-self-trigger-snr 7 \
+  --iwr6843-tee-m 1.9 \
+  --iwr6843-net-m 10 \
+  --iwr6843-ball-height-m 0.040 \
+  --iwr6843-array-depth-m 0.016 \
+  --iwr6843-flight net \
+  --iwr6843-radar-height-m 0.050 \
+  --iwr6843-port /dev/ttyUSB0 \
+  --iwr6843-config config/iwr6843_l3dump_wide_24f2ms_53bin_iq16_window_hann.cfg \
+  --camera-capture \
+  --camera-capture-width 320 \
+  --camera-capture-height 200 \
+  --camera-capture-fps 450 \
+  --camera-capture-pre-ms 150 \
+  --camera-capture-post-ms 100 \
+  --battery geekworm \
+  --session-location range
+
+2 practice swings after shot #2
+
+3 good shots total
+
+Session : 2.0 m tee (7 iron)
+
+Full startup script:
+
+scripts/start-kiosk.sh --debug \
+  --radar-port /dev/ttyAMA0 \
+  --ops-baud 230400 \
+  --trigger sound \
+  --sound-pre-trigger 10 \
+  --iwr6843 \
+  --iwr6843-self-trigger \
+  --iwr6843-self-trigger-snr 7 \
+  --iwr6843-tee-m 2.0 \
+  --iwr6843-net-m 10 \
+  --iwr6843-ball-height-m 0.040 \
+  --iwr6843-array-depth-m 0.016 \
+  --iwr6843-flight net \
+  --iwr6843-radar-height-m 0.050 \
+  --iwr6843-port /dev/ttyUSB0 \
+  --iwr6843-config config/iwr6843_l3dump_wide_24f2ms_53bin_iq16_window_hann.cfg \
+  --camera-capture \
+  --camera-capture-width 320 \
+  --camera-capture-height 200 \
+  --camera-capture-fps 450 \
+  --camera-capture-pre-ms 150 \
+  --camera-capture-post-ms 100 \
+  --battery geekworm \
+  --session-location range
+
+2 good shots 1 shank
+
+
+Session 1339: 7 iron with the ball placed approximately 0.13 m behind the "target" so placed at 1.87 m for a 2.0 m tee flag
+
+scripts/start-kiosk.sh --debug \
+  --radar-port /dev/ttyAMA0 \
+  --ops-baud 230400 \
+  --trigger sound \
+  --sound-pre-trigger 10 \
+  --iwr6843 \
+  --iwr6843-self-trigger \
+  --iwr6843-self-trigger-snr 7 \
+  --iwr6843-tee-m 2.0 \
+  --iwr6843-net-m 10 \
+  --iwr6843-ball-height-m 0.040 \
+  --iwr6843-array-depth-m 0.016 \
+  --iwr6843-flight net \
+  --iwr6843-radar-height-m 0.050 \
+  --iwr6843-port /dev/ttyUSB0 \
+  --iwr6843-config config/iwr6843_l3dump_wide_24f2ms_53bin_iq16_window_hann.cfg \
+  --camera-capture \
+  --camera-capture-width 320 \
+  --camera-capture-height 200 \
+  --camera-capture-fps 450 \
+  --camera-capture-pre-ms 150 \
+  --camera-capture-post-ms 100 \
+  --battery geekworm \
+  --session-location range
+
+next session placed around 1.8 m (session 1341)
+
+result is we get more ball track points but still dont get launch angles reported
+
+Session 1346: 1.5 m tee (SW)
+
+Full startup script: 
+
+scripts/start-kiosk.sh --debug \
+  --radar-port /dev/ttyAMA0 \
+  --ops-baud 230400 \
+  --trigger sound \
+  --sound-pre-trigger 10 \
+  --iwr6843 \
+  --iwr6843-self-trigger \
+  --iwr6843-self-trigger-snr 7 \
+  --iwr6843-tee-m 1.5 \
+  --iwr6843-net-m 10 \
+  --iwr6843-ball-height-m 0.040 \
+  --iwr6843-array-depth-m 0.016 \
+  --iwr6843-flight net \
+  --iwr6843-radar-height-m 0.050 \
+  --iwr6843-port /dev/ttyUSB0 \
+  --iwr6843-config config/iwr6843_l3dump_wide_24f2ms_53bin_iq16_window_hann.cfg \
+  --camera-capture \
+  --camera-capture-width 320 \
+  --camera-capture-height 200 \
+  --camera-capture-fps 450 \
+  --camera-capture-pre-ms 150 \
+  --camera-capture-post-ms 100 \
+  --battery geekworm \
+  --session-location range
+
+missed shot capture between 2nd and 3rd shot, 3rd shot was skulled, missed shot capture between 3rd and 4th shot, no backswing triggers, all half swing shots... jumping to 1.9 for the sake of time
+
+
+
+Session : 1.9 m tee (SW)
+
+Full startup script: 
+
+scripts/start-kiosk.sh --debug \
+  --radar-port /dev/ttyAMA0 \
+  --ops-baud 230400 \
+  --trigger sound \
+  --sound-pre-trigger 10 \
+  --iwr6843 \
+  --iwr6843-self-trigger \
+  --iwr6843-self-trigger-snr 7 \
+  --iwr6843-tee-m 1.9 \
+  --iwr6843-net-m 10 \
+  --iwr6843-ball-height-m 0.040 \
+  --iwr6843-array-depth-m 0.016 \
+  --iwr6843-flight net \
+  --iwr6843-radar-height-m 0.050 \
+  --iwr6843-port /dev/ttyUSB0 \
+  --iwr6843-config config/iwr6843_l3dump_wide_24f2ms_53bin_iq16_window_hann.cfg \
+  --camera-capture \
+  --camera-capture-width 320 \
+  --camera-capture-height 200 \
+  --camera-capture-fps 450 \
+  --camera-capture-pre-ms 150 \
+  --camera-capture-post-ms 100 \
+  --battery geekworm \
+  --session-location range
+
+
+3 subsequent missed shot captures after shot 1, reducing snr to 5
+
+scripts/start-kiosk.sh --debug \
+  --radar-port /dev/ttyAMA0 \
+  --ops-baud 230400 \
+  --trigger sound \
+  --sound-pre-trigger 10 \
+  --iwr6843 \
+  --iwr6843-self-trigger \
+  --iwr6843-self-trigger-snr 5 \
+  --iwr6843-tee-m 1.9 \
+  --iwr6843-net-m 10 \
+  --iwr6843-ball-height-m 0.040 \
+  --iwr6843-array-depth-m 0.016 \
+  --iwr6843-flight net \
+  --iwr6843-radar-height-m 0.050 \
+  --iwr6843-port /dev/ttyUSB0 \
+  --iwr6843-config config/iwr6843_l3dump_wide_24f2ms_53bin_iq16_window_hann.cfg \
+  --camera-capture \
+  --camera-capture-width 320 \
+  --camera-capture-height 200 \
+  --camera-capture-fps 450 \
+  --camera-capture-pre-ms 150 \
+  --camera-capture-post-ms 100 \
+  --battery geekworm \
+  --session-location range
+
+unreliable triggering at snr 5, dropping to 3
+
+scripts/start-kiosk.sh --debug \
+  --radar-port /dev/ttyAMA0 \
+  --ops-baud 230400 \
+  --trigger sound \
+  --sound-pre-trigger 10 \
+  --iwr6843 \
+  --iwr6843-self-trigger \
+  --iwr6843-self-trigger-snr 3 \
+  --iwr6843-tee-m 1.9 \
+  --iwr6843-net-m 10 \
+  --iwr6843-ball-height-m 0.040 \
+  --iwr6843-array-depth-m 0.016 \
+  --iwr6843-flight net \
+  --iwr6843-radar-height-m 0.050 \
+  --iwr6843-port /dev/ttyUSB0 \
+  --iwr6843-config config/iwr6843_l3dump_wide_24f2ms_53bin_iq16_window_hann.cfg \
+  --camera-capture \
+  --camera-capture-width 320 \
+  --camera-capture-height 200 \
+  --camera-capture-fps 450 \
+  --camera-capture-pre-ms 150 \
+  --camera-capture-post-ms 100 \
+  --battery geekworm \
+  --session-location range
+
+missing captures but always triggered when i was walking off the tee to get to my laptop
+
+trying snr 1.5
+
+session1403
+
+scripts/start-kiosk.sh --debug \
+  --radar-port /dev/ttyAMA0 \
+  --ops-baud 230400 \
+  --trigger sound \
+  --sound-pre-trigger 10 \
+  --iwr6843 \
+  --iwr6843-self-trigger \
+  --iwr6843-self-trigger-snr 1.5 \
+  --iwr6843-tee-m 1.9 \
+  --iwr6843-net-m 10 \
+  --iwr6843-ball-height-m 0.040 \
+  --iwr6843-array-depth-m 0.016 \
+  --iwr6843-flight net \
+  --iwr6843-radar-height-m 0.050 \
+  --iwr6843-port /dev/ttyUSB0 \
+  --iwr6843-config config/iwr6843_l3dump_wide_24f2ms_53bin_iq16_window_hann.cfg \
+  --camera-capture \
+  --camera-capture-width 320 \
+  --camera-capture-height 200 \
+  --camera-capture-fps 450 \
+  --camera-capture-pre-ms 150 \
+  --camera-capture-post-ms 100 \
+  --battery geekworm \
+  --session-location range
+
+trigger on backswing, then a missed shot capture, then a trigger walking to the tee, then a missed shot capture
+
+switching to driver at 1.6 m at snr of 7
+
+scripts/start-kiosk.sh --debug \
+  --radar-port /dev/ttyAMA0 \
+  --ops-baud 230400 \
+  --trigger sound \
+  --sound-pre-trigger 10 \
+  --iwr6843 \
+  --iwr6843-self-trigger \
+  --iwr6843-self-trigger-snr 7 \
+  --iwr6843-tee-m 1.6 \
+  --iwr6843-net-m 10 \
+  --iwr6843-ball-height-m 0.08 \
+  --iwr6843-array-depth-m 0.016 \
+  --iwr6843-flight net \
+  --iwr6843-radar-height-m 0.050 \
+  --iwr6843-port /dev/ttyUSB0 \
+  --iwr6843-config config/iwr6843_l3dump_wide_24f2ms_53bin_iq16_window_hann.cfg \
+  --camera-capture \
+  --camera-capture-width 320 \
+  --camera-capture-height 200 \
+  --camera-capture-fps 450 \
+  --camera-capture-pre-ms 150 \
+  --camera-capture-post-ms 100 \
+  --battery geekworm \
+  --session-location range
+
+1 good shot, 2 good shot, 1 missed trigger(must have triggered in backswing because I have 4 total dumps), 3 good shot
+
+session 1416 driver at 1.9 m
+
+scripts/start-kiosk.sh --debug \
+  --radar-port /dev/ttyAMA0 \
+  --ops-baud 230400 \
+  --trigger sound \
+  --sound-pre-trigger 10 \
+  --iwr6843 \
+  --iwr6843-self-trigger \
+  --iwr6843-self-trigger-snr 7 \
+  --iwr6843-tee-m 1.9 \
+  --iwr6843-net-m 10 \
+  --iwr6843-ball-height-m 0.08 \
+  --iwr6843-array-depth-m 0.016 \
+  --iwr6843-flight net \
+  --iwr6843-radar-height-m 0.050 \
+  --iwr6843-port /dev/ttyUSB0 \
+  --iwr6843-config config/iwr6843_l3dump_wide_24f2ms_53bin_iq16_window_hann.cfg \
+  --camera-capture \
+  --camera-capture-width 320 \
+  --camera-capture-height 200 \
+  --camera-capture-fps 450 \
+  --camera-capture-pre-ms 150 \
+  --camera-capture-post-ms 100 \
+  --battery geekworm \
+  --session-location range
+
+1 good shot, missed capture miss low heel bullet cut possible trigger on backswing, 2 good shot (15 ball pts!!!!), 3 good shot (14 ball pts!!!)
